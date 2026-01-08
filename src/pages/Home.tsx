@@ -300,8 +300,13 @@ function VerificationBadge({ status }: { status: string }) {
 
 // Transaction Match Row Component
 function TransactionMatchRow({ match }: { match: TransactionMatch }) {
-  const isMatch = match.matched
-  const score = match.match_score
+  // Safety check for undefined recalled/actual data
+  if (!match || !match.recalled || !match.actual) {
+    return null
+  }
+
+  const isMatch = match.matched ?? false
+  const score = match.match_score ?? 0
 
   return (
     <div className={cn(
@@ -310,9 +315,9 @@ function TransactionMatchRow({ match }: { match: TransactionMatch }) {
     )}>
       <div>
         <p className="text-xs font-semibold text-gray-500 mb-1">Recalled</p>
-        <p className="font-medium text-gray-900">{match.recalled.merchant}</p>
-        <p className="text-sm text-gray-700">${match.recalled.amount.toFixed(2)}</p>
-        <p className="text-xs text-gray-600">{match.recalled.date}</p>
+        <p className="font-medium text-gray-900">{match.recalled.merchant || 'N/A'}</p>
+        <p className="text-sm text-gray-700">${(match.recalled.amount ?? 0).toFixed(2)}</p>
+        <p className="text-xs text-gray-600">{match.recalled.date || 'N/A'}</p>
       </div>
 
       <div className="flex flex-col items-center justify-center">
@@ -325,15 +330,15 @@ function TransactionMatchRow({ match }: { match: TransactionMatch }) {
           "text-sm font-semibold",
           isMatch ? "text-green-700" : "text-red-700"
         )}>
-          {score}% Match
+          {score.toFixed(1)}% Match
         </span>
       </div>
 
       <div>
         <p className="text-xs font-semibold text-gray-500 mb-1">Actual</p>
-        <p className="font-medium text-gray-900">{match.actual.merchant}</p>
-        <p className="text-sm text-gray-700">${match.actual.amount.toFixed(2)}</p>
-        <p className="text-xs text-gray-600">{match.actual.date}</p>
+        <p className="font-medium text-gray-900">{match.actual.merchant || 'N/A'}</p>
+        <p className="text-sm text-gray-700">${(match.actual.amount ?? 0).toFixed(2)}</p>
+        <p className="text-xs text-gray-600">{match.actual.date || 'N/A'}</p>
       </div>
     </div>
   )
@@ -531,7 +536,25 @@ export default function Home() {
 
       if (result.success && result.response.result) {
         const data = result.response.result as ValidatorResult
-        setValidationResults(data)
+
+        // Ensure transaction_matches is an array and has proper structure
+        const validatedData: ValidatorResult = {
+          verification_status: data.verification_status || 'Failed',
+          confidence_score: data.confidence_score ?? 0,
+          transaction_matches: Array.isArray(data.transaction_matches)
+            ? data.transaction_matches.filter(match => match && match.recalled && match.actual)
+            : [],
+          summary: data.summary || 'Verification completed.'
+        }
+
+        setValidationResults(validatedData)
+      } else {
+        setValidationResults({
+          verification_status: 'Failed',
+          confidence_score: 0,
+          transaction_matches: [],
+          summary: 'Verification failed - no valid response received.'
+        })
       }
     } catch (error) {
       setValidationResults({
