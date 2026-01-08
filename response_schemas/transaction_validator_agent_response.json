@@ -1,0 +1,50 @@
+{
+  "agent_name": "Transaction Validator Agent",
+  "agent_id": "695fdab8c57d451439d4961d",
+  "agent_purpose": "analyzer",
+  "description": "Validates user-recalled transactions against actual database records. Calculates match scores, overall confidence, and returns detailed verification report with status.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "verification_status": "string",
+      "confidence_score": "number",
+      "transaction_matches": [
+        "any"
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "verification_status": "Failed",
+      "confidence_score": 0,
+      "transaction_matches": [],
+      "summary": "No transaction data provided for analysis. Please supply user-recalled transactions and actual transaction records for verification."
+    },
+    "metadata": {
+      "agent_name": "Transaction Validator Agent",
+      "timestamp": "2024-06-13T14:18:42Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T16:26:49.444176",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "verification_status": "Failed",
+      "confidence_score": 0,
+      "transaction_matches": [],
+      "summary": "No transaction data provided for analysis. Please supply user-recalled transactions and actual transaction records for verification."
+    },
+    "metadata": {
+      "agent_name": "Transaction Validator Agent",
+      "timestamp": "2024-06-13T14:18:42Z"
+    }
+  }
+}

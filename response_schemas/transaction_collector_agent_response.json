@@ -1,0 +1,50 @@
+{
+  "agent_name": "Transaction Collector Agent",
+  "agent_id": "695fda8d5e0239738a8365d5",
+  "agent_purpose": "assistant",
+  "description": "Collects user-recalled transactions through friendly conversation. Returns conversational messages, collected transactions array, completion status, and next action indicator.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "message": "string",
+      "transactions_collected": [
+        "any"
+      ],
+      "collection_complete": "boolean",
+      "next_action": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "message": "Hi! I'm here to help you recall your recent transactions. I'll need to collect 3-5 transactions from your memory. For each one, I'll ask about the merchant, amount, approximate date, and transaction type. Ready to start? Can you tell me about your first transaction - where did you make a purchase or payment recently?",
+      "transactions_collected": [],
+      "collection_complete": false,
+      "next_action": "collecting"
+    },
+    "metadata": {
+      "agent_name": "Transaction Collector Agent",
+      "timestamp": "2026-01-08T10:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T16:26:47.690704",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "message": "Hi! I'm here to help you recall your recent transactions. I'll need to collect 3-5 transactions from your memory. For each one, I'll ask about the merchant, amount, approximate date, and transaction type. Ready to start? Can you tell me about your first transaction - where did you make a purchase or payment recently?",
+      "transactions_collected": [],
+      "collection_complete": false,
+      "next_action": "collecting"
+    },
+    "metadata": {
+      "agent_name": "Transaction Collector Agent",
+      "timestamp": "2026-01-08T10:00:00Z"
+    }
+  }
+}
